@@ -1,8 +1,7 @@
-# How to Locally save websites to scrape
 We don't want to be writing a web scraper and in the midst of it create a DoS attack for one of our cherished toy stores!
 We need a way to freely test our web scraper without killing other sites, that too within ethical bounds!
 
-## Install Wget
+# Install Wget
 GNU Wget is a free utility for non-interactive download of files from the Web. It supports HTTP, HTTPS, and FTP protocols, as well as retrieval through HTTP proxies. 
 
 For Windows plebs, we install it using `winget` or `chocolately`
@@ -37,11 +36,11 @@ Overview of what these all do, with information stolen entirely from the [Wget m
 - `--reject-regex="(logout|login|signup)"`: Helps reject going to signup/login links.
 - `-e robots=on`: Makes Wget respect [robots.txt](https://developers.google.com/search/docs/crawling-indexing/robots/intro)
 
-## Run Wget on PACE ICE
+# Run Wget on PACE ICE
 So Wget takes a while, and it's probably also better to run Wget overnight since we don't want other traffic contributing to a website's resource usage.
 
 That's where PACE ICE comes in! We can run a job overnight.
-### How-to
+## How-to
 To do so, access the [PACE ICE OnDemand job menu](https://ondemand-ice.pace.gatech.edu/pun/sys/myjobs/workflows).
 _PACE ICE isn't accessible if you're not on the GT VPN, so either do this on campus or download the Gatech VPN service._
 
@@ -68,7 +67,7 @@ After probably a lot of time, your job will complete! You can check the outputte
 
 You can download the folder from PACE and move onto the next steps.
 
-## Run Website Locally
+# Run Website Locally
 Since we're using node for this project, we can use the `http-server` node module to locally host the static pages Wget has downloaded for us: https://www.npmjs.com/package/http-server/
 
 ```shell
@@ -80,7 +79,7 @@ npm install --global http-server
 # In the directory you want to serve, run the following
 http-server -p 6767
 ```
-## Performing the Scrape
+# Performing the Scrape
 Ideally you modify the backend's application properties file [here](https://github.com/radah19/dandeliondb/blob/2ba200384017afd6a19a23bde8b6d3e75407e830/backend/src/main/resources/application.properties#L7)
 ```java
 web.urls=http://localhost:6767
